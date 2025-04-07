@@ -1,0 +1,26 @@
+import { InferSchemaType } from "mongoose";
+import User from "../models/userSchema.mjs";
+import { UserDto } from "../models/userDto.mjs";
+
+type UserType = InferSchemaType<typeof User.schema>;
+
+const convertUserDbToUserDto = (userFromDb: UserType): UserDto => {
+  return {
+    id: userFromDb.id,
+    name: userFromDb.name,
+    email: userFromDb.email,
+  } satisfies UserDto;
+};
+
+export const createUser = async (
+  name: string,
+  email: string
+): Promise<UserDto> => {
+  const newUser = await User.create({
+    id: Date.now(),
+    name: name,
+    email: email,
+  });
+  const dto = convertUserDbToUserDto(newUser);
+  return dto;
+};
