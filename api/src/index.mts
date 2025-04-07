@@ -1,22 +1,29 @@
-import express from "express";
+import express, { json } from "express";
 import { Server } from "socket.io";
 import { createServer } from "node:http";
 import cors from "cors";
 import dotenv from "dotenv";
 import { userRouter } from "./routes/userRoute.mjs";
+import mongoose from "mongoose";
 
 dotenv.config();
 const port = process.env.PORT || 3000;
-const dbUrl = process.env.dbUrl;
+const dbUrl = process.env.dbURL;
+
+if (!dbUrl) {
+  throw new Error("No database url found in .env file");
+}
 
 const app = express();
 
 app.use(cors());
+app.use(json());
+app.use("/users", userRouter);
 
-//skapa en node server
+// skapa Node server
 const server = createServer(app);
 
-//skapa en socket (io)
+// skapa socket (io)
 const io = new Server(server, {
   cors: {
     origin: "*",
@@ -24,13 +31,22 @@ const io = new Server(server, {
 });
 
 app.get("/", (_, res) => {
-  res.status(200).send;
-});
-
-io.on("connection", (socket) => {
-  console.log("a user connected");
+  res.status(200).send("API is running");
 });
 
 server.listen(port, async () => {
-  console.log("the api is up and running");
+  try {
+    await mongoose.connect(dbUrl);
+    console.log("API up and running, connected to DB");
+  } catch (error) {
+    console.error("Database connection error:", error);
+  }
+});
+
+io.on("connection", (socket) => {
+  console.log("A user connected");
+
+  socket.on("disconnect", () => {
+    console.log("A user disconnected");
+  });
 });

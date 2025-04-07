@@ -21,6 +21,7 @@ export const createUser = async (
     id: Date.now(),
     name: name,
     email: email,
+    password: password,
   });
   const dto = convertUserDbToUserDto(newUser);
   return dto;
