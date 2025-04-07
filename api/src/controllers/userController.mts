@@ -14,7 +14,8 @@ const convertUserDbToUserDto = (userFromDb: UserType): UserDto => {
 
 export const createUser = async (
   name: string,
-  email: string
+  email: string,
+  password: string
 ): Promise<UserDto> => {
   const newUser = await User.create({
     id: Date.now(),
