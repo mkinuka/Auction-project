@@ -1,11 +1,11 @@
 import { InferSchemaType } from "mongoose";
 import User from "../models/userSchema.mjs";
 import { UserDto } from "../models/userDto.mjs";
-import bcrypt from "bcrypt"
+import bcrypt from "bcrypt";
 
 type UserType = InferSchemaType<typeof User.schema>;
 
-const convertUserDbToUserDto = (userFromDb: UserType): UserDto => {
+export const convertUserDbToUserDto = (userFromDb: UserType): UserDto => {
   return {
     id: userFromDb.id,
     name: userFromDb.name,
@@ -18,7 +18,6 @@ export const createUser = async (
   email: string,
   password: string
 ): Promise<UserDto> => {
-
   const hashedPassword = await bcrypt.hash(password, 10);
   const newUser = await User.create({
     id: Date.now(),
