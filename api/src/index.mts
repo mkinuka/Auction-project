@@ -16,8 +16,15 @@ if (!dbUrl) {
 
 const app = express();
 
-app.use(cors());
+app.use(
+  cors({
+    credentials: true,
+    origin: true,
+  })
+);
 app.use(json());
+
+
 app.use("/users", userRouter);
 
 // skapa Node server

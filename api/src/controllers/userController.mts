@@ -1,7 +1,7 @@
 import { InferSchemaType } from "mongoose";
 import User from "../models/userSchema.mjs";
 import { UserDto } from "../models/userDto.mjs";
-import bcrypt from "bcrypt"
+import bcrypt, { genSalt } from "bcrypt"
 
 type UserType = InferSchemaType<typeof User.schema>;
 
