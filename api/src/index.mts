@@ -6,6 +6,8 @@ import dotenv from "dotenv";
 import { userRouter } from "./routes/userRoute.mjs";
 import mongoose from "mongoose";
 import { loginRouter } from "./routes/loginRoute.mjs";
+import cookie from "cookie"
+import cookieParser from "cookie-parser";
 
 dotenv.config();
 const port = process.env.PORT || 3000;
@@ -16,17 +18,21 @@ if (!dbUrl) {
 }
 
 const app = express();
-
+app.use(json());
+app.use(cookieParser())
 app.use(
   cors({
     credentials: true,
+    // origin: "http://localhost:5173",
     origin: true,
+
   })
 );
-app.use(json());
 
 
 app.use("/users", userRouter);
+app.use("/login", loginRouter);
+
 
 // skapa Node server
 const server = createServer(app);
@@ -51,7 +57,7 @@ server.listen(port, async () => {
   }
 });
 
-app.use("/login", loginRouter);
+// app.use("/login", loginRouter);
 
 io.on("connection", (socket) => {
   console.log("A user connected");
@@ -60,3 +66,5 @@ io.on("connection", (socket) => {
     console.log("A user disconnected");
   });
 });
+
+

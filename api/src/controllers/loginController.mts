@@ -1,5 +1,5 @@
 import User from "../models/userSchema.mjs";
-import bcrypt from "bcryptjs";
+import bcrypt from "bcrypt";
 import { convertUserDbToUserDto } from "./userController.mjs";
 
 export const login = async (email: string, password: string) => {

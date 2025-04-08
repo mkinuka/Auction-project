@@ -17,14 +17,18 @@ loginRouter.post("/", async (req: Request, res: Response) => {
         res.status(400).json({ message: "Invalid email or password" });
       } else {
         const token = jwt.sign(loggedInUser, "secretKey");
-
+        console.log(loggedInUser)
         const currentDate = new Date();
         currentDate.setHours(currentDate.getHours() + 1);
+        console.log("Setting cookie with token:", token);
         res.cookie("login", token, {
           httpOnly: true,
+          sameSite: "none",
+          secure: false,
           expires: currentDate,
         });
         res.status(200).json(loggedInUser);
+
       }
     }
   } catch (error: any) {
