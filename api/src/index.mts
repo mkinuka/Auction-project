@@ -5,6 +5,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import { userRouter } from "./routes/userRoute.mjs";
 import mongoose from "mongoose";
+import { loginRouter } from "./routes/loginRoute.mjs";
 
 dotenv.config();
 const port = process.env.PORT || 3000;
@@ -42,6 +43,8 @@ server.listen(port, async () => {
     console.error("Database connection error:", error);
   }
 });
+
+app.use("/login", loginRouter);
 
 io.on("connection", (socket) => {
   console.log("A user connected");
