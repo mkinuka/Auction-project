@@ -1,4 +1,4 @@
-import express, { json } from "express";
+import express, { json, Request, Response } from "express";
 import { Server } from "socket.io";
 import { createServer } from "node:http";
 import cors from "cors";
@@ -11,6 +11,7 @@ import cookieParser from "cookie-parser";
 import AuctionModel from "./models/auctionSchema.mjs";
 import jwt from "jsonwebtoken";
 import { UserDto } from "./models/userDto.mjs";
+import { newAuctionRouter } from "./routes/newAuction.mjs";
 
 dotenv.config();
 const port = process.env.PORT || 3000;
@@ -33,6 +34,7 @@ app.use(
 
 app.use("/user", userRouter);
 app.use("/login", loginRouter);
+app.use("/newAuction", newAuctionRouter);
 
 // skapa Node server
 const server = createServer(app);
