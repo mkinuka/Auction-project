@@ -80,6 +80,10 @@ io.on("connection", async (socket) => {
     if (auctionToUpdate && loginCookie) {
       const user = jwt.decode(loginCookie) as UserDto;
 
+      if (auctionToUpdate.createdBy === user.name) {
+        return socket.emit("Oops! You can't bid on your own auction");
+      }
+
       const newBid = {
         user: user.name,
         amount: bidAmount,
