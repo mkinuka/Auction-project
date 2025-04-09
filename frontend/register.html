@@ -8,7 +8,20 @@
   </head>
   <body>
     <div id="app">
-        <h3>Skapa konto</h3>
+      <nav class="navigation">
+        <button id="homeBtn" onclick="window.location.href=`index.html`">Hem</button>
+        <button id="aboutBtn" onclick="window.location.href=`about.html`">Om oss</button>
+        <button id="productsBtn" onclick="window.location.href=`products.html`">Produkter</button>
+        <button id="contactBtn" onclick="window.location.href=`contact.html`">Kontakta oss</button>
+        <img alt="" src=""> 
+        <div class="login-buttons">
+        <button id="logInBtn" onclick="window.location.href=`login.html`" >Logga in</button>
+        <button id="createUserBtn" onclick="window.location.href=`register.html`">Skapa användare</button>
+        </div>  
+      </nav>
+      <h1>Välkommen till vår webbplats!</h1>
+      <h3>Skapa konto</h3>
+      <section id="mainContent">
         <form id="login-form">
             <label for="nameInput">namn:</label>
             <input type="text" id="nameInput">
@@ -17,6 +30,7 @@
             <label for="passwordInput"> Lösenord:</label>
             <input type="text" id="passwordInput">
             <button id="registerBtn">Skapa</button>
+      </section>
     </div>
     <script type="module" src="/src/register.ts"></script>
   </body>
