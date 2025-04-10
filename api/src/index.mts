@@ -12,6 +12,8 @@ import AuctionModel from "./models/auctionSchema.mjs";
 import jwt from "jsonwebtoken";
 import { UserDto } from "./models/userDto.mjs";
 import { newAuctionRouter } from "./routes/newAuction.mjs";
+import { getOneAuctionRouter } from "./routes/getAuctionRoute.mjs";
+import { auctionRouter } from "./routes/newAuction.mjs";
 
 dotenv.config();
 const port = process.env.PORT || 3000;
@@ -34,6 +36,8 @@ app.use(
 app.use("/user", userRouter);
 app.use("/login", loginRouter);
 app.use("/newAuction", newAuctionRouter);
+app.use("/auctions", auctionRouter);
+app.use("/getOne", getOneAuctionRouter);
 
 // skapa Node server
 const server = createServer(app);

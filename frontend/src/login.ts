@@ -17,7 +17,7 @@ document.getElementById("logInForm")?.addEventListener("submit", async (e) =>{
         }
     );
     if (response.status >= 200 && response.status < 300) {
-        // location.href = "/";
+        location.href = "/";
     }
     console.log(response.data)
 });

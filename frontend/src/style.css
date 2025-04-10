@@ -23,7 +23,7 @@ body {
   background-color: #383838;
   color: #fff;
 }
-#logInBtn, #createUserBtn, #homeBtn, #aboutBtn,#productsBtn, #contactBtn, #logoutBtn {
+#logInBtn, #createUserBtn, #homeBtn, #aboutBtn,#productsBtn, #contactBtn, #logoutBtn,#registerBtn {
   background-color: #1a1a1a;
   color: white;
   border-radius: 8px;
@@ -35,14 +35,14 @@ body {
   cursor: pointer;
   transition: border-color 0.25s;
 }
-#logInBtn:hover, #createUserBtn:hover, #homeBtn:hover, #aboutBtn:hover, #productsBtn:hover, #contactBtn:hover, #logoutBtn:hover {
+#logInBtn:hover, #createUserBtn:hover, #homeBtn:hover, #aboutBtn:hover, #productsBtn:hover, #contactBtn:hover, #logoutBtn:hover, #registerBtn:hover {
   border-color: #646cff;
 }
-#logInBtn:focus,  #createUserBtn:focus, #homeBtn:focus, #aboutBtn:focus, #productsBtn:focus, #contactBtn:focus, #logoutBtn:focus {
+#logInBtn:focus,  #createUserBtn:focus, #homeBtn:focus, #aboutBtn:focus, #productsBtn:focus, #contactBtn:focus, #logoutBtn:focus, #registerBtn:focus {
   outline: none;
   box-shadow: 0 0 0 2px #7077fa;
 }
-#logInBtn:active, #createUserBtn:active, #homeBtn:active, #aboutBtn:active, #productsBtn:active, #contactBtn:active, #logoutBtn:active {
+#logInBtn:active, #createUserBtn:active, #homeBtn:active, #aboutBtn:active, #productsBtn:active, #contactBtn:active, #logoutBtn:active, #registerBtn:active {
   background-color: #646cff;
   color: white;
   border-color: #646cff;
@@ -55,8 +55,9 @@ body {
   align-items: center;
   padding: 1em;
   background-color: #1a1a1a;
-  opacity: 0.8;
+  /* opacity: 0.8; */
   color: white;
+  
 }
 
 .login-buttons{
@@ -81,3 +82,11 @@ body {
   box-sizing: border-box;
   color: white;
 }
+
+#mainInfo {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 2rem;
+}
+

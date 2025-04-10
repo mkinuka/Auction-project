@@ -14,6 +14,7 @@ const auctionSchema = new Schema({
   bids: { type: [bidSchema], default: [] },
   endTime: { type: Date, required: true },
   createdBy: { type: String, required: true },
+  auctionId: { type: Number, required: true, unique: true }
 });
 
 const AuctionModel = model("auction", auctionSchema);

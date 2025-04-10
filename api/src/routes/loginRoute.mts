@@ -20,14 +20,15 @@ loginRouter.post("/", async (req: Request, res: Response) => {
         console.log(loggedInUser)
         const currentDate = new Date();
         currentDate.setHours(currentDate.getHours() + 1);
+
         console.log("Setting cookie with token:", token);
         res.cookie("login", token, {
-          httpOnly: true,
-          sameSite: "none",
+          httpOnly: false,
+          sameSite: "lax",
           secure: false,
           expires: currentDate,
         });
-        res.status(200).json(loggedInUser);
+       res.status(200).json({ redirect: "/index.html" });
 
       }
     }
