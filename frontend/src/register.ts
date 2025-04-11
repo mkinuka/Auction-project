@@ -9,7 +9,7 @@ document.getElementById("login-form")?.addEventListener("submit", async (e) =>{
     const password = (document.getElementById("passwordInput") as HTMLInputElement).value
 
     const response = await axios.post(
-        "http://localhost:3000/users",
+        "http://localhost:3000/user",
         {
           name: name,
           email: email,
@@ -20,5 +20,5 @@ document.getElementById("login-form")?.addEventListener("submit", async (e) =>{
         }
     );
     console.log(response)
-    location.href = "../index.html"
+    location.href = "/login.html"
 });
