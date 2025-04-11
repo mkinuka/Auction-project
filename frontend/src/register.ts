@@ -1,6 +1,7 @@
 import "./style.css";
 import axios from "axios"
 
+
 document.getElementById("login-form")?.addEventListener("submit", async (e) =>{
     e.preventDefault();
     const name = (document.getElementById("nameInput") as HTMLInputElement).value

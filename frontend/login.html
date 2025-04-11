@@ -19,13 +19,15 @@
         <div class="login-buttons">
         <button id="logInBtn" onclick="window.location.href=`login.html`" >Logga in</button>
         <button id="createUserBtn" onclick="window.location.href=`register.html`">Skapa användare</button>
+        <button id="logOutBtn" style="display: none;" onclick="logout()">Logga ut</button>
+        <button id="createAuctionBtn" style="display: none;" onclick="window.location.href=`createAuction.html`">Skapa auktion</button>
         </div>  
       </nav>
       <main id="mainInfo">
         <h1>Välkommen till vår webbplats!</h1>
-        <h3>Logga in</h3>
-      <section id="mainContent">
-        <form id="logInForm">
+        <section id="mainContent">
+          <form id="login-form">
+          <h3>Logga in</h3>
           <label for="emailInput">Email:</label>
           <input type="text" id="emailInput">
           <label for="passwordInput"> Lösenord:</label>

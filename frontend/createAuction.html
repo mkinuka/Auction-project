@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + TS</title>
+  </head>
+  <body>
+    <div id="app">
+      <nav class="navigation">
+        <div class="navButtons">
+          <button id="homeBtn" onclick="window.location.href=`index.html`">Hem</button>
+          <button id="aboutBtn" onclick="window.location.href=`about.html`">Om oss</button>
+          <button id="productsBtn" onclick="window.location.href=`products.html`">Produkter</button>
+          <button id="contactBtn" onclick="window.location.href=`contact.html`">Kontakta oss</button>
+        </div>
+        <div class="login-buttons">
+        <button id="logInBtn" onclick="window.location.href=`login.html`" >Logga in</button>
+        <button id="createUserBtn" onclick="window.location.href=`register.html`">Skapa användare</button>
+        <button id="logOutBtn" style="display: none;" onclick="logout()">Logga ut</button>
+        <button id="createAuctionBtn" style="display: none;" onclick="window.location.href=`createAuction.html`">Skapa auktion</button>
+        </div>  
+      </nav>
+      <main id="mainInfo">
+        <h1>Skapa en auktion</h1>
+        <section id="mainContent">
+            <form id="createAuctionForm">
+                <h3>Skapa auktion</h3>
+                <label for="titleInput">Titel:</label>
+                <input type="text" id="titleInput" required>
+                <label for="startPriceInput">Startpris:</label>
+                <input type="number" id="startPriceInput" required>
+                <button id="createAuctionBtn">Skapa auktion</button>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/createAuction.ts"></script>
+  </body>
+</html>

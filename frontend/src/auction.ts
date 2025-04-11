@@ -1,6 +1,8 @@
 import "./style.css";
-import { createProductCard } from "./htmlHelpers";
+import { checkLoginStatus, createProductCard, logOut } from "./htmlHelpers";
 
+checkLoginStatus();
+logOut();
 const fetchAuctionDetails = async () => {
     const urlParams = new URLSearchParams(window.location.search);
     const auctionId = urlParams.get("auctionId");

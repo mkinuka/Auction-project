@@ -1,6 +1,9 @@
+import { checkLoginStatus, logOut } from "./htmlHelpers";
 import "./style.css";
 import { io } from "socket.io-client";
 
+checkLoginStatus();
+logOut();
 
 const socket = io("http://localhost:3000");
 
@@ -18,8 +21,9 @@ const fetchAuctions = async () => {
   if (auctionList) {
     auctions.forEach((auction: any) => {
       const newAuctionItem = document.createElement("li");
+      newAuctionItem.className = "auction-item";
       const auctionButton = document.createElement("button");
-
+      auctionButton.className = "auction-button";
    
       auctionButton.innerHTML = "Join Auction";
       auctionButton.id = `auctionButton-${auction.auctionId}`;
@@ -27,7 +31,7 @@ const fetchAuctions = async () => {
       auctionButton.addEventListener("click", () => {
         const isLoggedIn = document.cookie.includes("login");
         if (!isLoggedIn) {
-          alert("You need to log in to view this auction and make a bid.");
+          alert("Du måste vara inloggad för att delta i auktionen.");
         } else {
           console.log("Joining auction:", auction.auctionId);
           socket.emit("joinRoom", auction.auctionId);
@@ -35,11 +39,17 @@ const fetchAuctions = async () => {
         }
       });
 
-      newAuctionItem.innerHTML = `Auction: ${auction.title}, Starting Price: ${auction.startingPrice}`;
+      newAuctionItem.innerHTML = `
+      <div class="itemContainer">
+      <h3 class="itemHeader4">${auction.title}</h3>
+      
+      <h4 class="itemHeader3">Starting Price:</h4> 
+      <p class="auctionPriceParagraph">${auction.startingPrice} SEK</p> 
+      </div>`;
+
       newAuctionItem.appendChild(auctionButton);
       auctionList.appendChild(newAuctionItem);
     });
   }
 };
-
 fetchAuctions();
