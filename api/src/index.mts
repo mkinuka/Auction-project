@@ -14,6 +14,8 @@ import { UserDto } from "./models/userDto.mjs";
 import { newAuctionRouter } from "./routes/newAuction.mjs";
 import { getOneAuctionRouter } from "./routes/getAuctionRoute.mjs";
 import { auctionRouter } from "./routes/newAuction.mjs";
+import { Bid, Bids } from "./models/bids.mjs";
+import { stat } from "node:fs";
 
 dotenv.config();
 const port = process.env.PORT || 3000;
@@ -39,13 +41,14 @@ app.use("/newAuction", newAuctionRouter);
 app.use("/auctions", auctionRouter);
 app.use("/getOne", getOneAuctionRouter);
 
-// skapa Node server
 const server = createServer(app);
 
-// skapa socket (io)
+
+
 const io = new Server(server, {
   cors: {
-    origin: "*",
+    origin: "http://localhost:5173",
+    credentials: true,
   },
 });
 
@@ -53,52 +56,54 @@ app.get("/", (_, res) => {
   res.status(200).send("API is running");
 });
 
-io.on("connection", (socket) => {
-  console.log("A user connected");
-
-  socket.on("disconnect", () => {
-    console.log("A user disconnected");
-  });
-});
-
 io.on("connection", async (socket) => {
   console.log("A user has connected:", socket.id);
 
   const cookies = cookie.parse(socket.handshake.headers.cookie || "");
   const loginCookie = cookies.login;
-
+  console.log("Login cookie:", loginCookie);
   const auctions = await AuctionModel.find();
 
-  socket.emit("auctionList", auctions);
 
   socket.on("joinRoom", async (room: string) => {
-    socket.join(room);
+    socket.join(String(room));
+    const auction = await AuctionModel.findOne({ auctionId: Number(room) });
 
-    const auction = await AuctionModel.findOne({ name: room });
-    socket.emit("auctionInfo", auction);
+    // const auction = await AuctionModel.findOne({ auctionId: Number(room) });
+    if (!auction) {
+      console.error("Auction not found for room:", room);
+      return;
+    }
+    
+    socket.emit("auctionInfo", auction.bids);
+    console.log("Emitting auctionInfo to frontend:", auction.bids);
   });
 
-  socket.on("placeBid", async (bidAmount: number, room: string) => {
-    const auctionToUpdate = await AuctionModel.findOne({ name: room });
-
+  socket.on("placeBid", async (bidAmount: number, room: number) => {
+    const auctionToUpdate = await AuctionModel.findOne({ auctionId: Number(room) });
+    console.log(`Received bid: ${bidAmount} for room: ${room}`);
+    console.log("Auction found:", auctionToUpdate);
     if (auctionToUpdate && loginCookie) {
       const user = jwt.decode(loginCookie) as UserDto;
+      console.log("Decoded user:", user);
+
 
       if (auctionToUpdate.createdBy === user.name) {
-        return socket.emit("Oops! You can't bid on your own auction");
+        return socket.emit("error", "You cannot bid on your own auction dumbass!!!");
       }
 
-      const newBid = {
+      const newBid: Bid = {
         user: user.name,
         amount: bidAmount,
         time: new Date(),
       };
-
+      console.log("New bid:", newBid);
       auctionToUpdate.bids.push(newBid);
-      auctionToUpdate.bids.sort((a, b) => b.amount - a.amount); // Sorterar bud (högsta pris först)
+      console.log("Updated bids array:", auctionToUpdate.bids);
+      // auctionToUpdate.bids.sort((a, b) => b.amount - a.amount); // Sorterar bud (högsta pris först)
       await auctionToUpdate.save();
 
-      io.to(room).emit("bidReceived", newBid); // Meddelar alla användare i auktionen om det nya budet
+      io.to(String(room)).emit("bidReceived", newBid); // Meddelar alla användare i auktionen om det nya budet
     }
   });
 
@@ -111,6 +116,10 @@ io.on("connection", async (socket) => {
 
       io.to(room).emit("auctionEnded", auctionToEnd); // Meddelar alla användare i auktionen om att den är avslutad
     }
+  });
+
+  socket.on("disconnect", () => {
+    console.log("A user disconnected");
   });
 });
 

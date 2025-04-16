@@ -9,5 +9,4 @@ export const getOneAuctionRouter = express.Router();
         const auctionId = Number(req.params.id);
         const auction = await AuctionModel.findOne({ auctionId });
         res.status(200).json(auction);
-        
       });
