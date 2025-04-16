@@ -1,3 +1,46 @@
+import { AuctionBid } from "./bids";
+
+
+
+
+export const createAuctionBid =  (bids: AuctionBid[]) => {
+  console.log("Bids received for rendering:", bids);
+
+    const bidsContainer = document.getElementById("bidsContainer")
+  if(bidsContainer) {
+    bidsContainer.innerHTML = "";
+  }
+
+  bids.forEach((bid) => { 
+    createBidsHtml(bid)
+  })
+}
+
+export const createBidsHtml = (bid: AuctionBid) => {
+  const bidsContainer = document.getElementById("bidsContainer")
+
+  if(bidsContainer) {
+    const bidElement = document.createElement("div");
+    bidElement.className = "bid-item";
+    const author = document.createElement("p");
+    const time = document.createElement("time");
+    const theBid = document.createElement("p");
+
+    author.innerHTML = bid.user
+    time.innerHTML = new Date(bid.time instanceof String ? bid.time.toString() : bid.time).toLocaleString();
+    theBid.innerHTML = bid.amount.toString();
+
+    bidElement.appendChild(author);
+    bidElement.appendChild(time);
+    bidElement.appendChild(theBid);
+
+    if(bidsContainer)
+      bidsContainer.appendChild(bidElement)
+  }
+}
+
+
+
 
 
 export const createProductCard = (title: string, startingPrice: number, createdBy: string) => {
@@ -24,7 +67,6 @@ export const createProductCard = (title: string, startingPrice: number, createdB
 
   export const checkLoginStatus = () => {
     const isLoggedIn = document.cookie.includes("login");
-    // console.log("Is logged in:", isLoggedIn);
   
     const logInBtn = document.getElementById("logInBtn") as HTMLButtonElement;
     const createUserBtn = document.getElementById("createUserBtn") as HTMLButtonElement;

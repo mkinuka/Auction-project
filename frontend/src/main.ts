@@ -5,11 +5,15 @@ import { io } from "socket.io-client";
 checkLoginStatus();
 logOut();
 
-const socket = io("http://localhost:3000");
+// const socket = io("http://localhost:3000");
 
-socket.on("roomList", (rooms) => {
-  console.log("Available rooms:", rooms);
-});
+// const cookies = document.cookie.split("; ");
+// const loginCookie = cookies.find((cookie) => cookie.startsWith("login="));
+
+
+// socket.on("roomList", (rooms) => {
+//   console.log("Available rooms:", rooms.name);
+// });
 
 const fetchAuctions = async () => {
   const response = await fetch("http://localhost:3000/auctions", {
@@ -34,7 +38,6 @@ const fetchAuctions = async () => {
           alert("Du måste vara inloggad för att delta i auktionen.");
         } else {
           console.log("Joining auction:", auction.auctionId);
-          socket.emit("joinRoom", auction.auctionId);
           window.location.href = `/auction.html?auctionId=${auction.auctionId}`;
         }
       });
