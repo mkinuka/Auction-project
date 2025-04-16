@@ -4,8 +4,6 @@ import axios from "axios";
 checkLoginStatus();
 logOut();
 
-
-
 document.getElementById("createAuctionForm")?.addEventListener("submit", async (e) =>{
     e.preventDefault();
     const titleInput = (document.getElementById("titleInput") as HTMLInputElement).value
