@@ -43,8 +43,6 @@ app.use("/getOne", getOneAuctionRouter);
 
 const server = createServer(app);
 
-
-
 const io = new Server(server, {
   cors: {
     origin: "http://localhost:5173",
@@ -64,7 +62,6 @@ io.on("connection", async (socket) => {
   console.log("Login cookie:", loginCookie);
   const auctions = await AuctionModel.find();
 
-
   socket.on("joinRoom", async (room: string) => {
     socket.join(String(room));
     const auction = await AuctionModel.findOne({ auctionId: Number(room) });
@@ -74,22 +71,48 @@ io.on("connection", async (socket) => {
       console.error("Auction not found for room:", room);
       return;
     }
-    
+
     socket.emit("auctionInfo", auction.bids);
     console.log("Emitting auctionInfo to frontend:", auction.bids);
   });
 
   socket.on("placeBid", async (bidAmount: number, room: number) => {
-    const auctionToUpdate = await AuctionModel.findOne({ auctionId: Number(room) });
+    const auctionToUpdate = await AuctionModel.findOne({
+      auctionId: Number(room),
+    });
     console.log(`Received bid: ${bidAmount} for room: ${room}`);
     console.log("Auction found:", auctionToUpdate);
     if (auctionToUpdate && loginCookie) {
       const user = jwt.decode(loginCookie) as UserDto;
       console.log("Decoded user:", user);
 
+      // if (auctionToUpdate.createdBy === user.name) {
+      //   return socket.emit(
+      //     "error",
+      //     "You cannot bid on your own auction dumbass!!!"
+      //   );
+      // }
 
-      if (auctionToUpdate.createdBy === user.name) {
-        return socket.emit("error", "You cannot bid on your own auction dumbass!!!");
+      const highestBid =
+        auctionToUpdate.bids.length > 0
+          ? auctionToUpdate.bids[0].amount
+          : auctionToUpdate.startingPrice;
+
+      if (
+        auctionToUpdate.bids.length === 0 &&
+        bidAmount < auctionToUpdate.startingPrice
+      ) {
+        return socket.emit(
+          "error",
+          "Your bid must be equal to or higher than the starting price."
+        );
+      }
+
+      if (auctionToUpdate.bids.length > 0 && bidAmount <= highestBid) {
+        return socket.emit(
+          "error",
+          "Your bid must be higher than the current highest bid."
+        );
       }
 
       const newBid: Bid = {
@@ -100,10 +123,9 @@ io.on("connection", async (socket) => {
       console.log("New bid:", newBid);
       auctionToUpdate.bids.push(newBid);
       console.log("Updated bids array:", auctionToUpdate.bids);
-      // auctionToUpdate.bids.sort((a, b) => b.amount - a.amount); // Sorterar bud (högsta pris först)
       await auctionToUpdate.save();
 
-      io.to(String(room)).emit("bidReceived", newBid); // Meddelar alla användare i auktionen om det nya budet
+      io.to(String(room)).emit("bidReceived", newBid);
     }
   });
 
@@ -111,10 +133,10 @@ io.on("connection", async (socket) => {
     const auctionToEnd = await AuctionModel.findById(room);
 
     if (auctionToEnd) {
-      auctionToEnd.endTime = new Date(); // Markerar auktionen som avslutad
+      auctionToEnd.endTime = new Date();
       await auctionToEnd.save();
 
-      io.to(room).emit("auctionEnded", auctionToEnd); // Meddelar alla användare i auktionen om att den är avslutad
+      io.to(room).emit("auctionEnded", auctionToEnd);
     }
   });
 
