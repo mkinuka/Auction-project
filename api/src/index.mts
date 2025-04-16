@@ -86,12 +86,12 @@ io.on("connection", async (socket) => {
       const user = jwt.decode(loginCookie) as UserDto;
       console.log("Decoded user:", user);
 
-      // if (auctionToUpdate.createdBy === user.name) {
-      //   return socket.emit(
-      //     "error",
-      //     "You cannot bid on your own auction dumbass!!!"
-      //   );
-      // }
+      if (auctionToUpdate.createdBy === user.name) {
+        return socket.emit(
+          "error",
+          "You cannot bid on your own auction dumbass!!!"
+        );
+      }
 
       const highestBid =
         auctionToUpdate.bids.length > 0
