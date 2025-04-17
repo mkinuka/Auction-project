@@ -12,7 +12,7 @@ import AuctionModel from "./models/auctionSchema.mjs";
 import jwt from "jsonwebtoken";
 import { UserDto } from "./models/userDto.mjs";
 import { newAuctionRouter } from "./routes/newAuction.mjs";
-import { getOneAuctionRouter } from "./routes/getAuctionRoute.mjs";
+import { getOneAuctionRouter,deleteAuctionRouter } from "./routes/getAuctionRoute.mjs";
 import { auctionRouter } from "./routes/newAuction.mjs";
 import { Bid, Bids } from "./models/bids.mjs";
 import { stat } from "node:fs";
@@ -40,6 +40,7 @@ app.use("/login", loginRouter);
 app.use("/newAuction", newAuctionRouter);
 app.use("/auctions", auctionRouter);
 app.use("/getOne", getOneAuctionRouter);
+app.use("/delete", deleteAuctionRouter);
 
 const server = createServer(app);
 
@@ -65,13 +66,10 @@ io.on("connection", async (socket) => {
   socket.on("joinRoom", async (room: string) => {
     socket.join(String(room));
     const auction = await AuctionModel.findOne({ auctionId: Number(room) });
-
-    // const auction = await AuctionModel.findOne({ auctionId: Number(room) });
     if (!auction) {
       console.error("Auction not found for room:", room);
       return;
     }
-
     socket.emit("auctionInfo", auction.bids);
     console.log("Emitting auctionInfo to frontend:", auction.bids);
   });
