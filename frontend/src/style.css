@@ -1,15 +1,11 @@
 
 
-
-:root {
+ :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
-  background-color: #383838;
-
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -20,12 +16,14 @@ body {
   margin: 0;
   padding: 0;
   font-size: 16px;
-  background-color: #383838;
-  color: #fff;
+  background: linear-gradient(to right, #f7f0e8, #fdf6ee);
+  color: #333;
 }
-#logInBtn, #createUserBtn, #homeBtn, #aboutBtn,#productsBtn, #contactBtn, #logoutBtn,#registerBtn, .auction-button, #logOutBtn, #createAuctionBtn {
-  background-color: #1a1a1a;
-  color: white;
+
+#logInBtn, #createUserBtn, #homeBtn, #aboutBtn, #productsBtn, #contactBtn, 
+#logoutBtn, #registerBtn, .auction-button, #logOutBtn, #createAuctionBtn, #send{
+  background-color: #b67b5b;
+  color: #fff3ea;
   border-radius: 8px;
   border: 1px solid transparent;
   padding: 0.6em 1.2em;
@@ -33,73 +31,80 @@ body {
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
-  transition: border-color 0.25s;
-  border-bottom: 1px solid red;
-}
-#logInBtn:hover, #createUserBtn:hover, #homeBtn:hover, #aboutBtn:hover, #productsBtn:hover, #contactBtn:hover, #logoutBtn:hover, #registerBtn:hover, .auction-button:hover, #logOutBtn:hover, #createAuctionBtn:hover {
-  background-color: #1a1a1a;
-  border-color: #646cff;
-}
-#logInBtn:focus,  #createUserBtn:focus, #homeBtn:focus, #aboutBtn:focus, #productsBtn:focus, #contactBtn:focus, #logoutBtn:focus, #registerBtn:focus, .auction-button:focus, #logOutBtn:focus, #createAuctionBtn:focus {  
-  outline: none;
-  box-shadow: 0 0 0 2px #7077fa;
-}
-#logInBtn:active, #createUserBtn:active, #homeBtn:active, #aboutBtn:active, #productsBtn:active, #contactBtn:active, #logoutBtn:active, #registerBtn:active, .auction-button:active, #logOutBtn:active, #createAuctionBtn:active {
-  background-color: #646cff;
-  color: white;
-  border-color: #646cff;
+  transition: 0.25s;
 }
 
+.auction-button {
+  background-color: #ca8a5e;
+}
+
+#logInBtn:hover, #createUserBtn:hover, #homeBtn:hover, #aboutBtn:hover, 
+#productsBtn:hover, #contactBtn:hover, #logoutBtn:hover, #registerBtn:hover, 
+.auction-button:hover, #logOutBtn:hover, #createAuctionBtn:hover, #send:hover {
+  background-color: #a95a3c;
+  border-color: #8f4a2e;
+  color: white;
+}
+
+#logInBtn:focus, #createUserBtn:focus, #homeBtn:focus, #aboutBtn:focus, 
+#productsBtn:focus, #contactBtn:focus, #logoutBtn:focus, #registerBtn:focus, 
+.auction-button:focus, #logOutBtn:focus, #createAuctionBtn:focus, #send:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #f4bfa6;
+}
+
+#logInBtn:active, #createUserBtn:active, #homeBtn:active, #aboutBtn:active, 
+#productsBtn:active, #contactBtn:active, #logoutBtn:active, #registerBtn:active, 
+.auction-button:active, #logOutBtn:active, #createAuctionBtn:active, #send:active {
+  background-color: #8f4a2e;
+  color: white;
+  border-color: #8f4a2e;
+}
 
 .navigation {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 1em;
-  background-color: #1a1a1a;
-  /* opacity: 0.8; */
-  color: white;
-  
+  background-color: #f0d7c3;
+  color: #333;
+  border-bottom: 3px solid #e4c3ad;
 }
 
-.login-buttons{
+.login-buttons {
   display: flex;
   flex-direction: row;
+  gap: 0.5rem;
 }
 
 #mainContent {
-  margin-right: 2rem;
-  margin-left: 2rem;
+  margin: 2rem auto;
   display: flex;
   flex-wrap: wrap;
+  border-radius: 8px;
+  width: 80vw;
+  /* justify-content: center; */
 }
 
-
-.product-card{
-  background-color: #1a1a1a;
+.product-card {
+  background-color: #fff5ef;
   border-radius: 8px;
   padding: 1em;
   margin: 1em;
   width: 20rem;
   box-sizing: border-box;
-  color: white;
+  color: #3b2f2f;
 }
 
 #mainInfo {
-  width: 100%;
+  width: 100vw;
   height: auto;
   border-radius: 8px;
-  margin: 2rem;
-}
-
-#mainContent {
+  margin-top: 2rem;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  margin: 2rem;
-  width: 100%;
-  height: 50vh;
 }
 
 #login-form, #createAuctionForm {
@@ -107,67 +112,157 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: auto;
   border-radius: 8px;
-  background-color: #1a1a1a;
+  background-color: #f6e7db;
   padding: 4rem;
   font-size: 1.2rem;
+  width: 30vw;
 }
 
-#passwordInput, #startPriceInput  {
+#passwordInput, #startPriceInput, #emailInput, #nameInput {
   margin-bottom: 1rem;
+  width: 30%;
 }
+
 #auctionList {
   list-style-type: none;
   width: 80vw;
   display: flex;
   flex-direction: row;
-  flex-wrap: wrap;  
+  flex-wrap: wrap;
 }
 
 .auction-item {
-  background-color: #1a1a1a;
+  background-color: #f4e2d8;
   border-radius: 8px;
   padding: 1em;
   margin: 1em;
-  width: 10rem;
+  width: 20rem;
   box-sizing: border-box;
-  color: white;
+  color: #3b2f2f;
   display: flex;
   flex-direction: column;
-  justify-content:space-between;
+  justify-content: center;
+  align-items: center;
+  box-shadow:4px 2px 2px #b66c49;
+
 }
 
 .auction-item:hover {
   color: white;
-  border-color: #646cff;
-
+  background-color: #f3a673;
+  border-color: #b66c49;
+  transition: 0.5s;
 }
 
-.itemHeader3{   
+.itemHeader3 {
   margin-bottom: 0;
   font-size: 1.2em;
   font-weight: bold;
-  color: white;
+  color: #3b2f2f;
 }
+
+.itemHeader4 {
+  color: #3b2f2f;
+  margin: 0;
+}
+
+.itemContainer {
+  border: 1px solid #3b2f2f;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  margin: 1rem;
+  }
 
 .auctionPriceParagraph {
   margin-top: 0;
+  color: #3b2f2f;
 }
 
 #bidsContainer {
- 
-  max-height: 600px;        
-  overflow-y: auto;         
+  max-height: 400px;
+  overflow-y: auto;
   display: flex;
-  flex-direction: column;     
-  gap: 1rem;                  
-  padding-right: 0.5rem;       
+  flex-direction: column;
+  gap: 1rem;
+  padding-right: 0.5rem;
 }
 
-.bid-item{
-  background-color: #111010;
+.bid-item {
+  background-color: #e2cfc1;
   border-radius: 5px;
   width: 200px;
-  padding: 2rem;;
+  padding: 2rem;
+  color: #3b2f2f;
+}
+
+.heroImg {
+  width: 60vw;
+  height: auto;
+  border-radius: 20px;
+}
+
+#hero {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+#welcomeHeader {
+  margin-top: 0;
+  margin-bottom: 0;
+  opacity: 1;
+  color: rgb(3, 2, 2);
+}
+
+#heroContainer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 3vw;
+  text-align: center;
+  width: auto;
+  box-sizing: border-box;
+  margin-top: 0;
+  background-color: rgba(255, 255, 255, 0.6);
+  border-radius: 40px 10px 30px 10px;
+  padding: 1rem;
+}
+
+#auctionDetails {
+  width: 50vw;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  background-color: #f0d7c3;
+  border: 2px solid #3b2f2f;
+  border-radius: 15px;
+  padding: 1rem;
+}
+
+#auctionStyle {
+  width: 80vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 15px;
+}
+
+#centerAuctionDetails {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50vw;
+  border: 2px solid #3b2f2f;
+  width: 50vw;
+}
+
+#newBid {
+  margin: 1rem;
 }

@@ -26,9 +26,9 @@ export const createBidsHtml = (bid: AuctionBid) => {
     const time = document.createElement("time");
     const theBid = document.createElement("p");
 
-    author.innerHTML = bid.user
+    author.innerHTML = `<strong>${bid.user}</strong> har lagt ett bud.`;
     time.innerHTML = new Date(bid.time instanceof String ? bid.time.toString() : bid.time).toLocaleString();
-    theBid.innerHTML = bid.amount.toString();
+    theBid.innerHTML = `${bid.amount.toString()} SEK`;
 
     bidElement.appendChild(author);
     bidElement.appendChild(time);
@@ -51,10 +51,10 @@ export const createProductCard = (title: string, startingPrice: number, createdB
     titleElement.textContent = title;
   
     const priceElement = document.createElement("p");
-    priceElement.textContent = `Starting Price: $${startingPrice}`;
+    priceElement.textContent = `Utropspris: ${startingPrice} SEK`;
   
     const createdByElement = document.createElement("p");
-    createdByElement.textContent = `Created By: ${createdBy}`;
+    createdByElement.innerHTML = `Skapad av: <strong>${createdBy}</strong>`;
   
     card.appendChild(titleElement);
     card.appendChild(priceElement);
@@ -94,3 +94,31 @@ export const createProductCard = (title: string, startingPrice: number, createdB
       location.href = "/";
     });
   };
+
+
+  export function startCountdown(endTimeString: string) {
+    const countdownEl = document.getElementById("countdown");
+    if (!countdownEl) return;
+  
+    const endTime = new Date(endTimeString).getTime();
+  
+    const updateCountdown = () => {
+      const now = new Date().getTime();
+      const distance = endTime - now;
+  
+      if (distance <= 0) {
+        countdownEl.textContent = "Auktionen är avslutad";
+        clearInterval(timer);
+        return;
+      }
+  
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+  
+      countdownEl.innerHTML = `<h2>Tid kvar: ${hours}h ${minutes}m ${seconds}s</h2>`;
+    };
+  
+    updateCountdown(); // Kör direkt
+    const timer = setInterval(updateCountdown, 1000); // Uppdatera varje sekund
+  }

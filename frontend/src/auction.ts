@@ -1,7 +1,6 @@
 import "./style.css";
-import { checkLoginStatus, createProductCard, logOut } from "./htmlHelpers";
+import { checkLoginStatus, createProductCard, logOut, createAuctionBid, createBidsHtml, startCountdown  } from "./htmlHelpers";
 import { io } from "socket.io-client";
-import { createAuctionBid, createBidsHtml } from "./htmlHelpers";
 import { AuctionBid } from "./bids";
 
 
@@ -29,7 +28,6 @@ const fetchAuctionDetails = async () => {
       return;
     }
 
-    
 currentRoom = auctionId;
 console.log("Current room:", currentRoom);
 
@@ -43,14 +41,14 @@ console.log("Current room:", currentRoom);
       }
   
       const auction = await response.json();
-  
+      startCountdown(auction.endTime);
 
       const auctionContainer = document.getElementById("auctionContainer");
       if (auctionContainer) {
-      socket.emit("joinRoom", auctionId);
-      socket.on("auctionInfo", (bids: AuctionBid[]) => {
-        createAuctionBid(bids)
-      })
+        socket.emit("joinRoom", auctionId);
+        socket.on("auctionInfo", (bids: AuctionBid[]) => {
+          createAuctionBid(bids)
+        })
 
 
       socket.on("bidReceived", (bid: AuctionBid) => {

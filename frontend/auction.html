@@ -24,15 +24,24 @@
         </div>  
       </nav>
       <main id="mainInfo">
-        <h1>Budgivning</h1>
-      <h3>Lägg ett bud på den här auktionen</h3>
+        <h1>Lägg ett bud på den här auktionen</h1>
+        <div id="countdown"> </div>
       <section id="mainContent">
-        <div id="auctionContainer"></div>
-        <div id="bidsContainer">
-          <section id="bidSection"></section>
-        </section>
+        <div id="auctionStyle">
+          <div id="auctionDetails">
+            <div id="auctionContainer"></div>
+            <div id="bidsContainer">
+              <section id="bidSection">
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div id="bidForm">
+        <label for="newBid"><strong>Lägg ett bud:</strong></label>
         <input type="text" id="newBid"/>
         <button id="send">Skicka</button>
+      </div>
       </div>
       </main>
     </div>
