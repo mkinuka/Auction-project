@@ -51,7 +51,7 @@ const fetchAuctions = async () => {
       newAuctionItem.innerHTML = `
       <div id="itemContainer">
       <h3 class="itemHeader4">${auction.title}</h3>
-      <h4 class="itemHeader3">Starting Price:</h4> 
+      <h4 class="itemHeader3">Utropspris:</h4> 
       <p class="auctionPriceParagraph">${auction.startingPrice} SEK</p>
       <p class="time">Auktionen avslutas: ${formattedDate} </p>
       </div>`;
